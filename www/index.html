@@ -1,0 +1,185 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Ari Studio Pro</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-name">Ari Studios</span>
+        <span class="project-title" id="projectTitle">Untitled Session</span>
+        <label class="project-name-label">Session name:
+          <input id="projectNameInput" type="text" placeholder="Untitled Session" />
+        </label>
+        <span class="brand-tag">Create, record, mix and master with a studio-inspired mobile workflow.</span>
+      </div>
+    </header>
+
+    <main class="app-grid">
+      <section id="controls">
+        <h2>Transport</h2>
+        <div class="transport-grid">
+          <button id="startBtn">Record</button>
+          <button id="stopBtn" disabled>Stop</button>
+          <button id="playAllBtn">Play Mix</button>
+          <button id="stopAllBtn" disabled>Stop</button>
+          <label class="monitor-label"><input type="checkbox" id="monitor"> Monitor</label>
+        </div>
+        <div class="action-row">
+          <button id="saveSessionBtn">Save Session</button>
+          <button id="loadSessionBtn">Load Session</button>
+          <div id="statusText" class="status">Ready</div>
+        </div>
+      </section>
+
+      <section id="latency">
+        <h2>Latency Compensation</h2>
+        <div class="effect-row latency-controls">
+          <label>Latency (ms):</label>
+          <input id="latencySlider" type="range" min="0" max="500" step="1" value="0" title="Adjust playback latency compensation in milliseconds">
+          <input id="latencyInput" type="number" min="0" max="500" step="1" value="0" title="Enter latency compensation in milliseconds" class="latency-number-input">
+          <button id="resetLatencyBtn" type="button">Reset</button>
+        </div>
+        <div class="effect-row latency-note">
+          <span>Use 0-50ms on most mobile audio interfaces, 50-200ms when extra buffering is needed.</span>
+        </div>
+      </section>
+
+      <section id="deviceSetup">
+        <h2>Device Setup</h2>
+        <div class="effect-row">
+          <label>Input Device:</label>
+          <select id="inputDeviceSelect"></select>
+        </div>
+        <div class="effect-row">
+          <label>Output Device:</label>
+          <select id="outputDeviceSelect"></select>
+        </div>
+        <div class="effect-row">
+          <button id="refreshDevicesBtn">Refresh Devices</button>
+          <div id="deviceStatus" class="status">Select input/output devices</div>
+        </div>
+      </section>
+
+      <section id="instrumentals">
+        <h2>Instrumental / Beat</h2>
+        <div class="effect-row">
+          <button id="browseInstrumentalBtn">Browse & Load Beat</button>
+          <input id="instrumentalLoader" type="file" accept="audio/*" style="display:none">
+        </div>
+        <div class="effect-row">
+          <button id="playInstrumentalBtn" disabled>Play Beat</button>
+          <button id="stopInstrumentalBtn" disabled>Stop Beat</button>
+          <button id="assignInstrumentalBtn" disabled>Add Beat to Armed Track</button>
+          <button id="removeInstrumentalBtn" disabled>Remove Beat</button>
+        </div>
+        <div class="effect-row">
+          <label>Monitor Mode:</label>
+          <button id="listenBothBtn" disabled>Both</button>
+          <button id="listenBeatBtn" disabled>Beat Only</button>
+          <button id="listenVoiceBtn" disabled>Voice Only</button>
+        </div>
+        <div class="effect-row">
+          <span id="instrumentalStatus" class="status">No beat loaded</span>
+        </div>
+      </section>
+
+      <section id="instrumentalTrack">
+        <h2>Instrumental Track</h2>
+        <div id="instrumentalTrackInfo" class="status">No beat assigned</div>
+      </section>
+
+      <section id="effects">
+        <h2>Live Effects</h2>
+        <div class="effect-row">
+          <label>Load IR: <input id="irLoader" type="file" accept="audio/*"></label>
+        </div>
+        <div class="effect-row">
+          <label><input id="reverbOn" type="checkbox"> Reverb</label>
+          <label>Size: <input id="reverbSize" type="range" min="0" max="5" step="0.1" value="2"></label>
+        </div>
+        <div class="effect-row">
+          <label><input id="compressOn" type="checkbox"> Compression</label>
+          <label>Threshold: <input id="compThreshold" type="range" min="-100" max="0" value="-24"></label>
+          <label>Ratio: <input id="compRatio" type="range" min="1" max="20" value="4"></label>
+        </div>
+      </section>
+
+      <section id="tracks">
+        <h2>Tracks <span id="trackCount"></span></h2>
+        <div class="track-controls">
+          <button id="addTrack">Add Track</button>
+          <button id="exportProject">Export Project</button>
+          <label class="file-label">Import Project: <input id="importProject" type="file" accept="application/json"></label>
+        </div>
+        <ul id="trackList"></ul>
+      </section>
+
+      <section id="mixing">
+        <h2>Auto Mixing & Mastering</h2>
+        <div class="mixing-actions">
+          <button id="autoMix">Auto Mix Selected</button>
+          <button id="autoMaster">Auto Master Selected</button>
+        </div>
+      </section>
+
+      <section id="meters">
+        <h2>Master Meter</h2>
+        <canvas id="masterMeter" width="500" height="48"></canvas>
+      </section>
+
+      <section id="irLib">
+        <h2>IR Library</h2>
+        <div id="irDrop">Drag & drop impulse responses here.</div>
+        <ul id="irList"></ul>
+      </section>
+
+      <section id="recordings">
+        <h2>Recordings</h2>
+        <ul id="recordList"></ul>
+      </section>
+
+      <section id="lyrics">
+        <h2>Lyrics & Notes</h2>
+        <textarea id="lyricsArea" rows="9" placeholder="Write your lyrics, arrangement notes, or mix ideas here..."></textarea>
+      </section>
+
+      <section id="help">
+        <h2>Help & Feedback</h2>
+        <div class="effect-row">
+          <label>Rate this app:</label>
+          <button class="star-btn" data-rating="1">★</button>
+          <button class="star-btn" data-rating="2">★</button>
+          <button class="star-btn" data-rating="3">★</button>
+          <button class="star-btn" data-rating="4">★</button>
+          <button class="star-btn" data-rating="5">★</button>
+          <span id="ratingDisplay">No rating selected</span>
+        </div>
+        <div class="effect-row">
+          <span>Need help?</span>
+          <a id="helpContactLink" href="mailto:bl33dingzombie@gmail.com">Contact us</a>
+        </div>
+        <div class="effect-row">
+          <span>Have ideas or requests for future improvements?</span>
+          <a id="recommendLink" href="mailto:bl33dingzombie@gmail.com?subject=Ari%20Studio%20Pro%20Feature%20Request">Recommend a feature</a>
+        </div>
+        <div class="effect-row">
+          <a id="checkUpdatesLink" href="#">Check for new updates</a>
+          <span id="updateStatusText">Last checked just now</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div>Created by <strong>Zombi3</strong></div>
+      <div>Dedicated to Mrs Ari Walker, the beautiful wife and mother of 5 beautiful kids.</div>
+    </footer>
+
+    <audio id="outputAudio" autoplay style="display:none"></audio>
+    <script type="module" src="capacitor.js"></script>
+    <script src="renderer.js"></script>
+  </body>
+</html>

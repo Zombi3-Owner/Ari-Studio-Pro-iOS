@@ -1,0 +1,46 @@
+name: iOS App Store Upload
+
+on:
+  workflow_dispatch:
+
+jobs:
+  upload:
+    runs-on: macos-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install CocoaPods
+        run: sudo gem install cocoapods
+
+      - name: Install npm dependencies
+        run: npm install
+
+      - name: Sync Capacitor iOS
+        run: npx cap sync ios
+
+      - name: Install iOS Pod dependencies
+        working-directory: ios/App
+        run: pod install --repo-update
+
+      - name: Install Fastlane
+        run: gem install fastlane
+
+      - name: Create App Store Connect API key file
+        if: secrets.APP_STORE_CONNECT_KEY != ''
+        run: |
+          mkdir -p fastlane
+          printf '%s\n' "${{ secrets.APP_STORE_CONNECT_KEY }}" > fastlane/AuthKey.p8
+
+      - name: Upload to App Store Connect
+        env:
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: fastlane upload

@@ -1,0 +1,6 @@
+{
+  "appId": "com.ari.studio",
+  "appName": "Ari Studio Pro",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

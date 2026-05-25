@@ -1,0 +1,96 @@
+# Dependencies
+node_modules/
+npm-debug.log
+package-lock.json
+
+# iOS
+ios/Pods
+ios/Podfile.lock
+ios/App/Podfile.lock
+*.xcworkspace
+xcUserData/
+*.xcbkptlist
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.hmap
+*.o
+*.a
+*.so
+DerivedData/
+build/
+*.ipa
+*.dSYM
+.DS_Store
+
+# Android
+android/local.properties
+android/app/build
+android/app/release.keystore
+android/key.properties
+android/.gradle
+android/build
+*.apk
+*.aab
+
+# Build outputs
+dist/
+build/
+*.o
+*.so
+
+# IDE
+.vscode/
+.idea/
+*.iml
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+
+# Miscellaneous
+.cache/
+.parcel-cache
+temp/
+tmp/
+*.log
+.DS_Store
+
+# Secret files
+*.p12
+*.pem
+*.jks
+*.keystore
+secret*.txt
+credentials*.txt
+
+# Generated files
+*.pyc
+__pycache__/
+
+# Web assets (generated)
+# www/ is typically generated from src, so consider ignoring generated assets only
+# www/assets/

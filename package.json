@@ -1,0 +1,24 @@
+{
+  "name": "ari-studio-pro-ios",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "echo Copy web app into www and then run npx cap sync ios",
+    "sync": "npx cap sync ios",
+    "open": "npx cap open ios",
+    "cap:init": "npm install && npx cap add ios && npx cap sync ios",
+    "cap:sync": "npx cap sync ios",
+    "ios:prepare": "npx cap add ios && npx cap sync ios",
+    "macos:prepare": "npx cap add macos && npx cap sync macos",
+    "ios:open": "npx cap open ios",
+    "macos:open": "npx cap open macos",
+    "ios:build": "echo Open Xcode and build the iOS app or use Xcode Archive to create an IPA",
+    "macos:build": "echo Open Xcode and build the macOS app or use Xcode Archive to create a macOS release"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/filesystem": "^6.0.0",
+    "@capacitor/ios": "^6.0.0"
+  }
+}
